@@ -32,6 +32,28 @@ export interface GameNameGame { // This would be an example trivia game
 
 ```
 
+> Add the database table as follows
+
+```
+const db = new Dexie('EduPlayDB') as Dexie & {
+    gameList: EntityTable<Game, 'gameNum'>;
+    jeopardyData: EntityTable<JeopardyGame, 'id'>;
+    hangmanData: EntityTable<HangmanGame, 'id'>;
+    gameName: EntityTable<GameNameGame, 'id'>
+    gameResults: EntityTable<GameResults,'id'>;
+   
+}
+
+```
+
+```
+db.version(2).stores({
+    gameName : "++id,normal_index,[compound index+coumpound index]"
+})
+```
+
+**<u> ENSURE THAT YOU FOLLOW THE DEXIE DOCS WHEN ADDING NEW TABLES**
+
 
 
 *** 
@@ -98,36 +120,34 @@ export default function loadGameName(gameData: string[],gameFound:boolean){
 ```
 
 > <u> **Lastly**
+** Create the addGameNameGame function **
+
+Create a file under game-loaders as follows
+
+> Path: (database > scripts > game-loaders)
+
+![image](https://github.com/user-attachments/assets/79f9af07-3ca7-4578-b56f-128013a94d76)
+
+Ensure that this line is included within the function and then include your own custom logic to load it into the 
 
 
+```
+ const game_id = gameNameContent![1]
+    await db.gameList.add({
+        game_code: gameNameContent![0],
+        date: new Date(),
+        game_id: game_id
+    })
+```
+***
 
 
-
-### 2) Payload Setup
-* Add the game to the payload-manager.tsx file based on the following criteria:
-> Add the <game_code> the switch case with the payload being assigned to the result of your new payload handler function.
-
-> To create the payload handler for the game, the following are required:
-
-    - game_code - This refers to the new game code being added, Eg. "_jp_"
-
-    - qrPayload - This refers to the data being transferred via QR Codes.
-
-    - qrBuffer - This refers to the maximum length of characters per QR Code.
-
-
-### 3) CSV File Import
-* Add a new game tag via the gameOptions const in the csv-import-funct.tsx
-> The format should be as follows: ` {id: "_jp_", name: "Jeopardy"}
-> Add to the switch case in the processFile
-Further, the game code is added to the switch in the reader.onload in the same file to process the given game file.
-
-### 4) Final Setup
-A new interface must be added to the database folder
-
-Components for the new game are to be added in a separate folder within the components folder.
-
-The relevant game would also be added to the games folder where it will return the game design as a JSX Element.
-
-# Note:
+# Notice:
 ## Under NO circumstances use localStorage.clear()
+- Many components utilize localStorage for data persistence. Therefore, this will break many mechanisms.
+- When upgrading the database tables, follow the given tutorials:
+    > [Database Versioning](https://dexie.org/docs/Tutorial/Design#database-versioning)
+
+    > [Database Upgrading](https://dexie.org/docs/Version/Version.upgrade())
+
+    > [Dexie Version](https://dexie.org/docs/Dexie/Dexie.version())
