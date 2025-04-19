@@ -141,10 +141,57 @@ Ensure that this line is included within the function and then include your own 
 ```
 ***
 
+### 4) Final Setup
+
+Create your appropriate pages to display the game content using the appropriate dexie queries.
+
+The following component can/should be added to at least one game page as follows
+
+> `` <Header gameClass="game-header game_name-header" headerText="gameName" key={"gameName-header"} /> ``
+
+The header-styles.css file should also be updated to add the game_name-header's( eg. "wheel-of-fortune-header") class
+
+```
+.game_name-header {
+    background: var(--hm-bg-color);
+    font-family: Wood;
+    color: white;
+}
+
+```
+
+**Finally**, routes should be added to  game-routes.tsx as seen below, and a new file called game_name-routes should be created
+
+> game-routes.tsx
+```
+export default[
+    <Route key="game-routes">
+    {jeopardyRoutes}
+    {hangmanRoutes}
+    {gameNameRoutes}
+    <Route key ="result_page" path="gameResult" element = {<ResultsPage />} />
+    </Route>
+]
+
+```
+
+> game_name-routes.tsx
+```
+import { Route } from 'react-router-dom'
+import GameName from '../pages/GameName/gameName'
+
+
+export default[
+    <Route key ="_<game_code>_page1" path="gameName" element={<GameName />} />,
+]
+```
+
+**Beyond This**: any styles/fonts for a created game can be added to the appropriately created stylesheets under styles, and new fonts under fonts
 
 # Notice:
 ## Under NO circumstances use localStorage.clear()
 - Many components utilize localStorage for data persistence. Therefore, this will break many mechanisms.
+- To get around this, manually remove the localStorage items as seen by other games
 - When upgrading the database tables, follow the given tutorials:
     > [Database Versioning](https://dexie.org/docs/Tutorial/Design#database-versioning)
 
