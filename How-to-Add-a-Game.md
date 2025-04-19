@@ -9,10 +9,36 @@
 
 
 ***
+### 2) Table Creation
 
-### 2) Add to Game Loading functionality
+Navigate as follows:
 
-> **Firstly**
+> src > database > interfaces
+
+In this folder, create a folder with interfaces that would represent the table's schema
+
+><u> Example interface
+
+```
+export interface GameNameGame { // This would be an example trivia game
+    id: number;
+    question: string;
+    answer: string;
+    game_id: string;
+    category: string;
+    points: number;
+    category_num: number;
+}
+
+```
+
+
+
+*** 
+
+### 3) Add to Game Loading functionality
+
+> <u> **Firstly**
 * Add to the game-selector.tsx file's gameSelector function, updating the switch case as follows:
 
 
@@ -43,7 +69,7 @@
     }
 ```
 
-> **Secondly**
+> <u> **Secondly**
 
 **Create the loadGameName function**
 
@@ -71,7 +97,10 @@ export default function loadGameName(gameData: string[],gameFound:boolean){
 
 ```
 
-> **Lastly**
+> <u> **Lastly**
+
+
+
 
 
 ### 2) Payload Setup
